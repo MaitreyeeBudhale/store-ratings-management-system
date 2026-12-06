@@ -61,7 +61,6 @@ exports.loginUser = async (req, res) => {
         message: "email and password are required",
       });
     }
-    const users = await getAllUsers();
 
     const user = await getUserByEmail({ email });
 
