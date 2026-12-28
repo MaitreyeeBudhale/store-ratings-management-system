@@ -14,10 +14,8 @@ app.use(express.json());
 
 const startServer = async () => {
   try {
-    await pool.query("SELECT NOW()");
-
+    await pool.query("SELECT NOW()");    
     console.log("Database connection successful!");
-
     app.listen(process.env.PORT,"0.0.0.0", () => {
       console.log(`Server running on port ${process.env.PORT}`);
     });
