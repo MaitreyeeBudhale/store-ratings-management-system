@@ -14,7 +14,7 @@ const {
 
 exports.registerUser = async (req, res) => {
   try {
-    const { name, email, password, address } = req.body;
+    const { name, email, password, address ,role} = req.body;
 
     if (!name || !email || !password || !address) {
       return res.status(400).json({
@@ -39,6 +39,7 @@ exports.registerUser = async (req, res) => {
       email,
       password: hashedPassword,
       address,
+      role
     });
 
     res.status(201).json({
