@@ -18,7 +18,7 @@ const startServer = async () => {
 
     console.log("Database connection successful!");
 
-    app.listen(process.env.PORT, () => {
+    app.listen(process.env.PORT,"0.0.0.0", () => {
       console.log(`Server running on port ${process.env.PORT}`);
     });
   } catch (error) {
@@ -28,6 +28,13 @@ const startServer = async () => {
 };
 
 startServer();
+
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    message: "Backend is running"
+  });
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/stores", storeRoutes);
